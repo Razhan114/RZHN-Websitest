@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio en diensten van Razhan Ghasemi — snelle, moderne websites met dark/light mode en goudaccenten." />
+  <meta name="theme-color" content="#0f0f10" />
+  <title>Razhan Ghasemi — Portfolio & Diensten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header glass">
+    <a class="logo" href="#home" aria-label="Homepage">
+      <img src="assets/logo.svg" alt="RG Logo" />
+    </a>
+    <nav class="nav">
+      <a href="#about" data-i18n="nav-about">Over mij</a>
+      <a href="#services" data-i18n="nav-services">Diensten</a>
+      <a href="#contact" data-i18n="nav-contact">Contact</a>
+      <a href="order.html" data-i18n="nav-order">Bestellen</a>
+      <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+      <button id="langToggle" class="btn ghost" aria-label="Toggle language">NL</button>
+    </nav>
+  </header>
+
+  <section id="home" class="hero" style="background: url(assets/images/hero-banner.png) center/cover no-repeat;">
+    <div class="hero-content reveal">
+      <h1 class="title" data-i18n="hero-title">Hoi, ik ben <span class="accent">Razhan</span>.</h1>
+      <p class="subtitle" data-i18n="hero-subtitle">Leerling bij St. Nicolaaslyceum — ik bouw simpele, snelle websites met focus op <strong>design</strong> en <strong>performance</strong>.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#services" data-i18n="hero-explore">Bekijk diensten</a>
+        <a class="btn secondary" href="#contact" data-i18n="hero-contact">Neem contact op</a>
+      </div>
+      <div class="design-options card reveal">
+        <h2 data-i18n="design-h2">Design opties</h2>
+        <p data-i18n="design-p">Kies je stijl: zwart/wit/grijs met <em>dark</em>/<em>light</em> mode. Accenten in goud, strakke typografie, subtiele animaties.</p>
+        <ul>
+          <li data-i18n="design-li1">🖤 Thema: <code>Dark</code> &amp; <code>Light</code></li>
+          <li data-i18n="design-li2">⚙️ Layout: minimalistisch & responsief</li>
+          <li data-i18n="design-li3">✨ Details: hover effecten & smooth scroll</li>
+          <li data-i18n="design-li4">🎬 Media: YouTube embeds & lokale video's</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" class="section">
+      <h2 class="reveal" data-i18n="about-h2">Over mij</h2>
+      <p class="reveal" data-i18n="about-p">Ik hou van lichamelijke opvoeding, voetbal en MMA, en ik maak graag websites. Mijn stijl: zwart–wit–grijs met gouden accenten en duidelijke tekst.</p>
+    </section>
+
+    <section id="services" class="section">
+      <h2 class="reveal" data-i18n="services-h2">Diensten & Prijzen</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <h3 data-i18n="svc1-title">Landing page — levering binnen 3 dagen</h3>
+          <img src="assets/images/project-1.png" alt="Landing page" class="rounded"/>
+          <p data-i18n="svc1-desc">Een strakke, snelle one-pager met jouw tekst, kleuren en contactknop.</p>
+          <p class="price" data-i18n="svc1-price"><strong>€149–€249</strong> (afhankelijk van inhoud en extra's)</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="svc2-title">Complete portfolio website</h3>
+          <img src="assets/images/project-2.png" alt="Portfolio" class="rounded"/>
+          <p data-i18n="svc2-desc">Meerdere pagina's (Over, Contact, Galerie), dark/light mode, responsive design.</p>
+          <p class="price" data-i18n="svc2-price"><strong>€299–€549</strong> (ontwerp + opzet + basis SEO)</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="svc3-title">Snelheidsoptimalisatie</h3>
+          <p data-i18n="svc3-desc">Optimaliseer afbeeldingen, code en laadtijden. Score verbeteringen in Lighthouse.</p>
+          <p class="price" data-i18n="svc3-price"><strong>€79–€149</strong> (per site)</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="svc4-title">Onderhoud & support</h3>
+          <p data-i18n="svc4-desc">Kleine wijzigingen, bugfixes, content updates en GitHub Pages hulp.</p>
+          <p class="price" data-i18n="svc4-price"><strong>€19/maand</strong> of <strong>€29/uur</strong></p>
+        </article>
+      </div>
+      <div class="actions" style="margin-top:18px">
+        <a class="btn primary" href="order.html" data-i18n="order-cta">Bestel nu</a>
+      </div>
+      <p class="notice" data-i18n="services-notice">Prijzen zijn indicatief. Vraag een offerte op maat. Levering binnen 3 dagen geldt voor een standaard landing page.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="reveal" data-i18n="contact-h2">Contact</h2>
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:ghasemirazhan@gmail.com">ghasemirazhan@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/razhan114" target="_blank" rel="noopener">@razhan114</a></li>
+      </ul>
+      <p class="notice" data-i18n="contact-notice">Levering binnen 3 dagen — neem contact op voor prijs & planning.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small data-i18n="footer">© 2025 Razhan Ghasemi. Gebouwd met HTML • CSS • JS.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

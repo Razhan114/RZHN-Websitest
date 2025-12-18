@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestellen — Razhan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header glass">
+    <a class="logo" href="index.html" aria-label="Homepage"><img src="assets/logo.svg" alt="RG Logo" /></a>
+    <nav class="nav">
+      <a href="index.html#about" data-i18n="nav-about">Over mij</a>
+      <a href="index.html#services" data-i18n="nav-services">Diensten</a>
+      <a href="index.html#contact" data-i18n="nav-contact">Contact</a>
+      <a href="order.html" data-i18n="nav-order">Bestellen</a>
+      <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+      <button id="langToggle" class="btn ghost" aria-label="Toggle language">NL</button>
+    </nav>
+  </header>
+
+  <main class="form-wrapper">
+    <section class="form-card reveal">
+      <h1 data-i18n="order-h2">Bestellen</h1>
+      <p class="helper" data-i18n="order-desc">Vul het formulier in. Je ontvangt een bevestiging per e‑mail, en ik neem contact op met planning & prijs.</p>
+      <form id="orderForm" class="form-grid">
+        <div>
+          <label for="name" data-i18n="order-name">Volledige naam</label>
+          <input id="name" name="name" type="text" placeholder="Jouw naam" required />
+        </div>
+        <div>
+          <label for="email" data-i18n="order-email">E‑mail</label>
+          <input id="email" name="email" type="email" placeholder="jij@voorbeeld.com" required />
+        </div>
+        <div class="full">
+          <label for="service" data-i18n="order-service">Kies een dienst</label>
+          <select id="service" name="service" required>
+            <option value="Landing page">Landing page (3 dagen)</option>
+            <option value="Portfolio website">Complete portfolio website</option>
+            <option value="Speed optimization">Snelheidsoptimalisatie</option>
+            <option value="Maintenance">Onderhoud & support</option>
+          </select>
+        </div>
+        <div>
+          <label for="extras" data-i18n="order-extras">Extra's</label>
+          <select id="extras" name="extras">
+            <option value="None">Geen</option>
+            <option value="Logo design">Logo ontwerp</option>
+            <option value="Basic SEO">Basis SEO</option>
+          </select>
+        </div>
+        <div>
+          <label for="deadline" data-i18n="order-deadline">Gewenste levering</label>
+          <input id="deadline" name="deadline" type="date" />
+        </div>
+        <div class="full">
+          <label for="message" data-i18n="order-message">Details / beschrijving</label>
+          <textarea id="message" name="message" placeholder="Beschrijf wat je wilt, links naar voorbeelden, kleuren, etc." required></textarea>
+        </div>
+        <div class="actions full">
+          <button type="submit" class="btn primary" data-i18n="order-submit">Verstuur bestelling</button>
+          <a class="btn secondary" href="index.html" data-i18n="order-cancel">Annuleren</a>
+        </div>
+        <p id="formStatus" class="helper full"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- EmailJS (client-side email). Replace keys to enable direct email. -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+    if (EMAILJS_PUBLIC_KEY && !EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+    const FORMSPREE_ENDPOINT = ''; // e.g. 'https://formspree.io/f/xxxxxx' (optional fallback)
+    const OWNER_EMAIL = 'ghasemirazhan@gmail.com';
+
+    const form = document.getElementById('orderForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Verzenden…';
+      const data = Object.fromEntries(new FormData(form).entries());
+      const params = {
+        to_email: OWNER_EMAIL,
+        name: data.name,
+        email: data.email,
+        service: data.service,
+        extras: data.extras,
+        deadline: data.deadline || '—',
+        message: data.message
+      };
+
+      async function sendEmailJS(){
+        if (EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) return false;
+        try { await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params); return true; }
+        catch(err){ console.error(err); return false; }
+      }
+      async function sendFormspree(){
+        if (!FORMSPREE_ENDPOINT) return false;
+        try {
+          const resp = await fetch(FORMSPREE_ENDPOINT, { method:'POST', headers:{'Accept':'application/json'}, body: new FormData(form) });
+          return resp.ok;
+        } catch(err){ console.error(err); return false; }
+      }
+
+      const okEmailJS = await sendEmailJS();
+      const okFS = okEmailJS ? true : await sendFormspree();
+
+      if (okEmailJS || okFS) {
+        window.location.href = `success.html?name=${encodeURIComponent(data.name)}`;
+      } else {
+        // mailto fallback
+        const subject = encodeURIComponent(`Nieuwe bestelling: ${data.service}`);
+        const body = encodeURIComponent(`Naam: ${data.name}
+Email: ${data.email}
+Dienst: ${data.service}
+Extras: ${data.extras}
+Deadline: ${data.deadline || '—'}
+Bericht: ${data.message}`);
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+        // also go to success page after small delay
+        setTimeout(()=>{ window.location.href = `success.html?name=${encodeURIComponent(data.name)}`; }, 1200);
+      }
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
